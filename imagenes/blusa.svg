@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="700" viewBox="0 0 800 700">
+<rect width="800" height="700" fill="#f4dfe3"/>
+<circle cx="400" cy="290" r="165" fill="#ffffff" opacity=".35"/>
+<path d="M310 180 L365 145 L435 145 L490 180 L560 260 L500 310 L470 270 L470 520 L330 520 L330 270 L300 310 L240 260 Z" fill="#ffffff" stroke="#b9a7a1" stroke-width="8" stroke-linejoin="round"/>
+<text x="400" y="620" font-family="Arial,sans-serif" font-size="34" text-anchor="middle" fill="#5f5555">Blusa Aura</text>
+</svg>

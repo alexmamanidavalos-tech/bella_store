@@ -1,0 +1,66 @@
+Bella Store - DEMOSTRACIÓN DE TIENDA ESTÁTICA
+
+1. Abre la carpeta en Visual Studio Code.
+2. Instala la extensión Live Server y abre index.html con "Open with Live Server".
+   No abras el archivo directamente con file:// porque fetch() necesita un servidor local.
+3. El catálogo inicial se lee desde datos/productos.json.
+4. Configura el WhatsApp en datos/configuracion.json. Usa el código de país y número,
+   solo dígitos, sin +, espacios ni guiones. Para Perú normalmente comienza por 51.
+5. Acceso de demostración: usuario admin / contraseña 1234.
+   IMPORTANTE: esta clave está visible en el JavaScript. Solo sirve para probar localmente.
+   NO publiques esta versión como panel administrador real.
+6. Los productos creados/editados, imágenes cargadas, clientes y carrito se guardan
+   en localStorage del navegador. No se sincronizan con otros dispositivos y pueden
+   perderse al borrar los datos del navegador.
+7. Para publicar: sube la carpeta completa a un repositorio GitHub, entra a Settings >
+   Pages, selecciona Deploy from a branch, elige main y /(root), y guarda.
+8. Para modificar productos iniciales, edita datos/productos.json respetando el formato.
+   Las fotos de ejemplo son SVG locales en imagenes/. Sustituye esos archivos o cambia
+   el campo "foto" por la ruta relativa de otra imagen que hayas agregado.
+9. Para una tienda real con administración segura, usuarios, fotos compartidas,
+   clientes y pedidos, conectar un backend Node.js + base de datos. GitHub Pages
+   por sí solo no proporciona autenticación ni almacenamiento compartido.
+
+ESTRUCTURA:
+index.html
+css/estilos.css
+js/acceso_datos.js
+js/catalogo.js
+js/carrito.js
+js/nota.js
+js/whatsapp.js
+js/acceso.js
+js/app.js
+datos/productos.json
+datos/configuracion.json
+imagenes/*.svg
+
+CONTACTO Y REDES:
+- WhatsApp configurado: 956 751 531 (Perú, +51).
+- El número del pie de página es un enlace directo a WhatsApp.
+- Instagram, Facebook y TikTok muestran sus iconos; reemplaza href="#" en index.html
+  por las URL oficiales cuando tengas tus perfiles.
+
+ACCESO:
+- En el encabezado hay un único botón "Iniciar sesión".
+- Desde esa ventana se puede abrir el formulario de administrador o el registro de cliente.
+- El administrador de demostración usa admin / 1234 y ve el panel de gestión.
+- El cliente se registra con nombres, apellidos y teléfono; luego puede ver el catálogo,
+  seleccionar productos y usar el carrito. El catálogo está disponible para visitantes.
+- La autenticación de administrador y el registro de clientes se guardan localmente
+  en este prototipo. No utilizar las credenciales de muestra en una tienda real.
+
+
+ACTUALIZACIÓN DE CUENTAS DE CLIENTE:
+- El registro solicita nombres, apellidos, teléfono y contraseña (mínimo 6 caracteres).
+- El cliente puede volver a iniciar sesión usando teléfono y contraseña.
+- La contraseña se guarda como hash SHA-256 con sal en el almacenamiento local; no se guarda
+  como texto visible. Esto NO equivale a autenticación segura de servidor.
+- Cada cuenta conserva su propio carrito en el navegador.
+- En "Mi cuenta" se muestra el historial de pedidos preparados para WhatsApp.
+  El estado indica "Preparado para enviar por WhatsApp"; la página no puede verificar
+  que el cliente haya pulsado Enviar ni confirmar el pago.
+- El catálogo muestra públicamente cuántas prendas quedan disponibles.
+- Los datos se guardan solo en ese navegador/dispositivo. No se comparten entre visitantes
+  ni computadoras. Para producción se requiere API Node.js, base de datos, autenticación
+  del lado del servidor y gestión de pedidos/stock transaccional.

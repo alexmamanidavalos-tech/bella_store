@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tienda de ropa Bella Store">
+  <title>Bella Store | Tienda de ropa</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="encabezado">
+  <a class="logo" href="index.html">BELLA <span>STORE</span></a>
+  <label class="buscador"><span class="sr-only">Buscar productos</span><input id="buscar" type="search" list="opcionesBusqueda" placeholder="Busca prendas: camisa, vestido, blusa..." autocomplete="off" aria-label="Buscar productos"><datalist id="opcionesBusqueda"></datalist></label>
+  <div class="acciones-header">
+    <button class="boton boton-claro" id="abrirAcceso">Iniciar sesión</button>
+    <button class="boton boton-oscuro" id="abrirCarrito">Carrito <span id="contadorCarrito">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="sobretitulo">NUEVA TEMPORADA</p>
+      <h1>Encuentra tu estilo,<br><em>viste a tu manera.</em></h1>
+      <p>Prendas seleccionadas para acompañarte todos los días.</p>
+      <a class="boton boton-oscuro" href="#catalogo">Ver colección</a>
+    </div>
+    <div class="hero-circulo"><span>ESTILO<br>QUE INSPIRA</span></div>
+  </section>
+
+  <section class="seccion panel-admin oculto" id="panelAdmin">
+    <div class="titulo-seccion"><div><p class="sobretitulo">GESTIÓN DE TIENDA</p><h2>Panel administrador</h2></div><button class="boton boton-claro" id="cerrarSesion">Cerrar sesión</button></div>
+    <div class="panel-grid">
+      <form id="formProducto" class="formulario tarjeta">
+        <h3 id="tituloFormularioProducto">Agregar producto</h3>
+        <input type="hidden" id="productoId">
+        <label>Nombre<input id="productoNombre" required maxlength="80"></label>
+        <label>Descripción<textarea id="productoDescripcion" required rows="3"></textarea></label>
+        <label>Categoría<input id="productoCategoria" required placeholder="Ej. Blusas"></label>
+        <div class="dos-columnas">
+          <label>Precio (S/)<input id="productoPrecio" type="number" min="0" step="0.01" required></label>
+          <label>Precio oferta (opcional)<input id="productoOferta" type="number" min="0" step="0.01"></label>
+        </div>
+        <label>Stock<input id="productoStock" type="number" min="0" step="1" required></label>
+        <label>Foto del producto<input id="productoFoto" type="file" accept="image/*"></label>
+        <p class="ayuda">La imagen se guarda en este navegador en esta versión de demostración.</p>
+        <div class="fila-botones"><button class="boton boton-oscuro" type="submit">Guardar producto</button><button class="boton boton-claro" type="button" id="cancelarEdicion">Limpiar</button></div>
+      </form>
+      <div class="tarjeta">
+        <h3>Productos registrados</h3>
+        <div id="tablaAdmin" class="tabla-admin"></div>
+        <h3 class="subtitulo-admin">Clientes registrados</h3>
+        <div id="listaClientes" class="lista-clientes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion panel-admin oculto" id="panelCliente">
+    <div class="titulo-seccion">
+      <div><p class="sobretitulo">MI ESPACIO</p><h2>Mi cuenta</h2><p id="saludoCliente" class="ayuda"></p></div>
+      <button class="boton boton-claro" id="cerrarSesionCliente">Cerrar sesión</button>
+    </div>
+    <div class="tarjeta">
+      <h3>Mis pedidos</h3>
+      <div id="historialPedidos" class="lista-clientes"></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="ofertas">
+    <div class="titulo-seccion"><div><p class="sobretitulo">NO TE LO PIERDAS</p><h2>Ofertas especiales</h2></div></div>
+    <div id="listaOfertas" class="productos-grid"></div>
+  </section>
+
+  <section class="seccion" id="catalogo">
+    <div class="titulo-seccion"><div><p class="sobretitulo">DESCUBRE LA COLECCIÓN</p><h2>Nuestros productos</h2></div>
+      <select id="filtroCategoria" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
+    </div>
+    <p id="estadoBusqueda" class="estado-busqueda" aria-live="polite">Explora todas nuestras prendas.</p>
+    <div id="listaProductos" class="productos-grid"></div>
+  </section>
+
+
+</main>
+
+<footer class="pie">
+  <div><a class="logo" href="#">BELLA <span>STORE</span></a><p>Moda para cada versión de ti.</p></div>
+  <div class="contacto-pie">
+    <strong>Contacto</strong>
+    <p>WhatsApp: <a id="enlaceWhatsAppContacto" href="https://wa.me/51956751531" target="_blank" rel="noopener">956 751 531</a></p>
+    <div class="redes-sociales" aria-label="Redes sociales">
+      <a href="#" aria-label="Instagram Bella Store" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a>
+      <a href="#" aria-label="Facebook Bella Store" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg><span>Facebook</span></a>
+      <a href="#" aria-label="TikTok Bella Store" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.2 8.2a6.1 6.1 0 0 1-3.8-1.3v7.2a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.2.1v3.1a2.6 2.6 0 1 0 1.7 2.4V2.8h3.1c.2 2 1.6 3.6 3.4 3.9z"/></svg><span>TikTok</span></a>
+    </div>
+    <p class="ayuda">Agrega tus enlaces oficiales de redes cuando estén disponibles.</p>
+  </div>
+  <p class="copyright">© 2026 Bella Store. Todos los derechos reservados.</p>
+</footer>
+
+<div class="fondo-modal oculto" id="modalAcceso">
+  <section class="modal">
+    <button class="cerrar-modal" data-cerrar="modalAcceso" aria-label="Cerrar">×</button>
+    <form id="formLoginUnificado" class="formulario">
+      <p class="sobretitulo">BIENVENIDO/A</p>
+      <h2>Iniciar sesión</h2>
+      <label>Usuario o teléfono<input id="loginIdentificador" autocomplete="username" required></label>
+      <label>Contraseña<input id="loginClave" type="password" autocomplete="current-password" required></label>
+      <button class="boton boton-oscuro ancho">Iniciar sesión</button>
+      <button type="button" class="boton boton-claro boton-registro" id="irRegistro">Registrarme</button>
+    </form>
+    <form id="formRegistro" class="formulario oculto">
+      <h2>Crear cuenta de cliente</h2>
+      <label>Nombres<input id="clienteNombres" required maxlength="80"></label>
+      <label>Apellidos<input id="clienteApellidos" required maxlength="80"></label>
+      <label>Teléfono<input id="clienteTelefono" type="tel" required maxlength="20"></label>
+      <label>Contraseña (mínimo 6 caracteres)<input id="clienteClave" type="password" autocomplete="new-password" required minlength="6"></label>
+      <label>Repetir contraseña<input id="clienteClaveConfirmar" type="password" autocomplete="new-password" required minlength="6"></label>
+      <button class="boton boton-oscuro ancho">Crear mi cuenta</button>
+      <button type="button" class="enlace" id="volverAcceso2">Volver al inicio de sesión</button>
+    </form>
+  </section>
+</div>
+
+<aside class="carrito-panel" id="panelCarrito" aria-label="Carrito de compras">
+  <div class="carrito-cabecera"><h2>Tu carrito</h2><button id="cerrarCarrito" class="cerrar-modal">×</button></div>
+  <div id="itemsCarrito"></div>
+  <div class="carrito-total"><strong>Total</strong><strong id="totalCarrito">S/ 0.00</strong></div>
+  <button class="boton boton-oscuro ancho" id="irNota">Continuar con mis datos</button>
+</aside>
+
+<div class="fondo-modal oculto" id="modalNota">
+  <section class="modal modal-grande">
+    <button class="cerrar-modal" data-cerrar="modalNota" aria-label="Cerrar">×</button>
+    <h2>Nota de pedido</h2>
+    <form id="formNota" class="formulario">
+      <div class="dos-columnas">
+        <label>Nombre completo<input id="notaNombre" required></label>
+        <label>Teléfono<input id="notaTelefono" type="tel" required></label>
+      </div>
+      <div id="detalleNota"></div>
+      <p class="aviso-legal">Documento referencial, no es comprobante de pago.</p>
+      <button class="boton boton-oscuro ancho" type="submit">Enviar pedido por WhatsApp</button>
+    </form>
+  </section>
+</div>
+<div id="mensaje" class="mensaje" role="status"></div>
+<script src="js/acceso_datos.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/acceso.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/nota.js"></script>
+<script src="js/whatsapp.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

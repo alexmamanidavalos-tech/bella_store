@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Blusa Aura",
+    "descripcion": "Blusa ligera de corte clásico para uso diario.",
+    "categoria": "Blusas",
+    "precio": 59.9,
+    "precioOferta": 49.9,
+    "stock": 8,
+    "foto": "imagenes/blusa.svg"
+  },
+  {
+    "id": 2,
+    "nombre": "Polo Nube",
+    "descripcion": "Polo suave y cómodo, fácil de combinar.",
+    "categoria": "Polos",
+    "precio": 39.9,
+    "precioOferta": null,
+    "stock": 12,
+    "foto": "imagenes/polo.svg"
+  },
+  {
+    "id": 3,
+    "nombre": "Vestido Mía",
+    "descripcion": "Vestido casual con caída fluida.",
+    "categoria": "Vestidos",
+    "precio": 89.9,
+    "precioOferta": 79.9,
+    "stock": 5,
+    "foto": "imagenes/vestido.svg"
+  },
+  {
+    "id": 4,
+    "nombre": "Pantalón Siena",
+    "descripcion": "Pantalón versátil de estilo urbano.",
+    "categoria": "Pantalones",
+    "precio": 99.9,
+    "precioOferta": null,
+    "stock": 0,
+    "foto": "imagenes/pantalon.svg"
+  },
+  {
+    "id": 5,
+    "nombre": "Casaca Brisa",
+    "descripcion": "Casaca ligera para completar tu look.",
+    "categoria": "Casacas",
+    "precio": 119.9,
+    "precioOferta": 109.9,
+    "stock": 4,
+    "foto": "imagenes/casaca.svg"
+  },
+  {
+    "id": 6,
+    "nombre": "Falda Lila",
+    "descripcion": "Falda cómoda con diseño minimalista.",
+    "categoria": "Faldas",
+    "precio": 69.9,
+    "precioOferta": null,
+    "stock": 7,
+    "foto": "imagenes/falda.svg"
+  },
+  {
+    "id": 7,
+    "nombre": "Top Cielo",
+    "descripcion": "Top básico para combinar en cualquier temporada.",
+    "categoria": "Polos",
+    "precio": 45.9,
+    "precioOferta": 39.9,
+    "stock": 9,
+    "foto": "imagenes/top.svg"
+  },
+  {
+    "id": 8,
+    "nombre": "Cardigan Alba",
+    "descripcion": "Cardigan suave para días frescos.",
+    "categoria": "Casacas",
+    "precio": 109.9,
+    "precioOferta": null,
+    "stock": 3,
+    "foto": "imagenes/cardigan.svg"
+  }
+]
